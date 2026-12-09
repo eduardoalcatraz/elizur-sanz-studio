@@ -1,0 +1,176 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f5f3ef;
+  color: #191919;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  min-height: 85px;
+  padding: 20px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  display: block;
+  font-size: 8px;
+  font-weight: normal;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  color: #333;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+nav a:hover {
+  color: #a18f7a;
+}
+
+.hero {
+  min-height: 540px;
+  background: #1b1b1b;
+  color: white;
+  padding: 110px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero p:first-child {
+  color: #c7b8a5;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(55px, 8vw, 90px);
+  font-weight: normal;
+  line-height: 1;
+  margin: 25px 0;
+}
+
+h1 em {
+  color: #c7b8a5;
+}
+
+.button {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 20px;
+  padding: 16px 23px;
+  background: #f1eee8;
+  color: #191919;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+section:not(.hero) {
+  padding: 85px 10%;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  font-weight: normal;
+}
+
+#nosotros {
+  text-align: center;
+}
+
+#nosotros p,
+#reservar p {
+  color: #777;
+  line-height: 1.8;
+}
+
+#servicios {
+  background: #eae7e1;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.services article {
+  background: #f8f6f2;
+  padding: 45px 20px;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+#reservar {
+  background: #20201f;
+  color: white;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  font-size: 11px;
+  color: #777;
+}
+
+@media (max-width: 700px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .hero {
+    padding: 80px 8%;
+  }
+
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  section:not(.hero) {
+    padding: 65px 8%;
+  }
+
+  h2 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 420px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+}
