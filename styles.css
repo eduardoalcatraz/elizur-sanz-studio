@@ -174,3 +174,27 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Indicador visible de diagnóstico de conexión */
+.connection-status {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 15px;
+  border: 1px solid #777;
+  border-radius: 3px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.connection-success {
+  color: #d8ead9 !important;
+  border-color: #739879;
+  background: #263b2b;
+}
+
+.connection-error {
+  color: #ffe0dc !important;
+  border-color: #bd756d;
+  background: #482b29;
+}
