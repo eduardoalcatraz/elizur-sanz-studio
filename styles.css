@@ -52,31 +52,60 @@ nav a:hover {
 }
 
 .hero {
-  min-height: 540px;
+  min-height: 590px;
+  padding: 64px 8%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(35px, 6vw, 85px);
   background: #1b1b1b;
   color: white;
-  padding: 110px 10%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
-.hero p:first-child {
+.hero-content {
+  max-width: 540px;
+}
+
+.hero-eyebrow {
   color: #c7b8a5;
   font-size: 11px;
   letter-spacing: 4px;
+  line-height: 1.8;
 }
 
-h1 {
+.hero-description {
+  max-width: 390px;
+  color: #dedbd6;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hero h1 {
   font-family: Georgia, serif;
-  font-size: clamp(55px, 8vw, 90px);
+  font-size: clamp(55px, 7vw, 88px);
   font-weight: normal;
   line-height: 1;
   margin: 25px 0;
 }
 
-h1 em {
+.hero h1 em {
   color: #c7b8a5;
+}
+
+.hero-image-wrap {
+  width: 100%;
+  height: min(65vw, 470px);
+  min-height: 320px;
+  overflow: hidden;
+  background: #302d29;
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .button {
@@ -153,7 +182,14 @@ footer {
   }
 
   .hero {
-    padding: 80px 8%;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 68px 8%;
+  }
+
+  .hero-image-wrap {
+    height: 420px;
+    min-height: 0;
   }
 
   .services {
