@@ -198,3 +198,80 @@ footer {
   border-color: #bd756d;
   background: #482b29;
 }
+
+
+/* Galería de trabajos */
+.gallery-section {
+  background: #f5f3ef;
+}
+.gallery-heading {
+  max-width: 680px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+.gallery-heading > p:last-child {
+  color: #777;
+  line-height: 1.8;
+}
+.eyebrow {
+  color: #a18f7a;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+.gallery-category {
+  margin: 0 auto 55px;
+  max-width: 1200px;
+}
+.gallery-category h3 {
+  margin: 0 0 22px;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: normal;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.gallery-item {
+  margin: 0;
+  overflow: hidden;
+  background: #eae7e1;
+}
+.gallery-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.035);
+}
+.gallery-item figcaption {
+  padding: 12px 14px;
+  color: #555;
+  font-size: 12px;
+  letter-spacing: .2px;
+}
+@media (max-width: 700px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .gallery-category {
+    margin-bottom: 42px;
+  }
+  .gallery-category h3 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 420px) {
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gallery-item figcaption {
+    padding: 9px;
+    font-size: 11px;
+  }
+}
