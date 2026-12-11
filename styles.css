@@ -330,3 +330,134 @@ footer p {
     font-size: 11px;
   }
 }
+
+
+/* Catálogo dinámico de servicios */
+.services-heading {
+  max-width: 720px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+.services-heading > p:last-child {
+  color: #777;
+  line-height: 1.8;
+}
+.services-catalog {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.service-category {
+  background: #f8f6f2;
+  border: 1px solid #ded9d0;
+}
+.service-category-summary {
+  min-height: 76px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.service-category-summary::-webkit-details-marker {
+  display: none;
+}
+.service-category-summary::after {
+  content: "+";
+  color: #927f69;
+  font-size: 22px;
+  line-height: 1;
+}
+.service-category[open] .service-category-summary::after {
+  content: "−";
+}
+.service-category-name {
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+.service-category-count {
+  color: #8a8177;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.service-list {
+  padding: 0 22px 18px;
+}
+.service-item {
+  padding: 17px 2px;
+  border-top: 1px solid #e6e1d9;
+}
+.service-item-top,
+.service-item-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.service-item-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.service-item-meta {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  font-size: 13px;
+}
+.service-item-price {
+  color: #62513f;
+  font-weight: 700;
+}
+.service-item-duration {
+  color: #89837b;
+  font-size: 12px;
+}
+.service-item-description {
+  margin: 9px 0 0;
+  color: #77716a;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.service-addon-label {
+  padding: 5px 8px;
+  border: 1px solid #d7cbbc;
+  color: #806d58;
+  font-size: 9px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.catalog-loading,
+.catalog-error {
+  grid-column: 1 / -1;
+  padding: 25px;
+  text-align: center;
+  color: #777;
+  line-height: 1.7;
+}
+.catalog-error {
+  color: #9b4038;
+}
+@media (max-width: 700px) {
+  .services-catalog {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .service-category-summary {
+    min-height: 68px;
+    padding: 19px 18px;
+  }
+  .service-category-name {
+    font-size: 21px;
+  }
+  .service-list {
+    padding: 0 18px 14px;
+  }
+}
