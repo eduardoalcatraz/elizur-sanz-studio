@@ -23,17 +23,16 @@ header {
 }
 
 .logo {
-  font-size: 19px;
-  font-weight: bold;
-  letter-spacing: 3px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
-.logo span {
+.logo img {
   display: block;
-  font-size: 8px;
-  font-weight: normal;
-  letter-spacing: 3px;
-  margin-top: 5px;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
 }
 
 nav {
@@ -167,6 +166,18 @@ footer {
   text-align: center;
   font-size: 11px;
   color: #777;
+}
+
+.footer-logo {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  margin: 0 auto 12px;
+}
+
+footer p {
+  margin: 0;
 }
 
 @media (max-width: 700px) {
