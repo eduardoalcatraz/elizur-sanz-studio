@@ -15,8 +15,8 @@ body {
 }
 
 header {
-  min-height: 85px;
-  padding: 20px 7%;
+  min-height: 170px;
+  padding: 12px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -30,9 +30,9 @@ header {
 
 .logo img {
   display: block;
-  width: 90px;
-  height: 90px;
-  object-fit: cover;
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
 }
 
 nav {
@@ -170,8 +170,8 @@ footer {
 
 .footer-logo {
   display: block;
-  width: 100px;
-  height: 100px;
+  width: 130px;
+  height: 130px;
   object-fit: cover;
   margin: 0 auto 12px;
 }
@@ -182,13 +182,15 @@ footer p {
 
 @media (max-width: 700px) {
   header {
-    align-items: flex-start;
+    align-items: center;
     flex-direction: column;
-    gap: 20px;
+    gap: 14px;
+    padding: 14px 5%;
   }
 
   nav {
     flex-wrap: wrap;
+    justify-content: center;
     gap: 15px;
   }
 
@@ -217,6 +219,11 @@ footer p {
 }
 
 @media (max-width: 420px) {
+  .logo img {
+    width: 135px;
+    height: 135px;
+  }
+
   .services {
     grid-template-columns: 1fr;
   }
