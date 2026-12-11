@@ -30,8 +30,8 @@ header {
 
 .logo img {
   display: block;
-  width: 64px;
-  height: 64px;
+  width: 46px;
+  height: 46px;
   object-fit: cover;
 }
 
@@ -170,8 +170,8 @@ footer {
 
 .footer-logo {
   display: block;
-  width: 76px;
-  height: 76px;
+  width: 60px;
+  height: 60px;
   object-fit: cover;
   margin: 0 auto 12px;
 }
