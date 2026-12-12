@@ -7,6 +7,9 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_6UOESIAsZ7U8c3xf29KcFA_yrK02Aq2
 const footer = document.querySelector("footer");
 const connectionStatus = document.querySelector("#connection-status");
 const catalogContainer = document.querySelector("#service-catalog");
+const bookingSelection = document.querySelector("#booking-selection");
+const selectedServices = new Map();
+let catalogServices = [];
 
 if (footer) {
   footer.innerHTML = `© ${new Date().getFullYear()} ELIZUR SANZ STUDIO. Todos los derechos reservados.`;
@@ -97,12 +100,100 @@ function renderCatalog(services) {
       card.appendChild(meta);
 
       if (service.description) addTextElement(card, "p", "service-item-description", service.description);
+
+      const actionRow = document.createElement("div");
+      actionRow.className = "service-item-actions";
+      if (service.allows_quantity) {
+        const quantityLabel = document.createElement("label");
+        quantityLabel.className = "service-quantity-label";
+        quantityLabel.textContent = "Cantidad";
+        const quantityInput = document.createElement("input");
+        quantityInput.type = "number";
+        quantityInput.min = "1";
+        quantityInput.max = "20";
+        quantityInput.step = "1";
+        quantityInput.value = String(selectedServices.get(service.id)?.quantity || 1);
+        quantityInput.className = "service-quantity-input";
+        quantityInput.setAttribute("aria-label", "Cantidad de " + service.name);
+        quantityLabel.appendChild(quantityInput);
+        actionRow.appendChild(quantityLabel);
+        quantityInput.addEventListener("change", () => {
+          const quantity = Math.max(1, Math.min(20, Number.parseInt(quantityInput.value, 10) || 1));
+          quantityInput.value = String(quantity);
+          if (selectedServices.has(service.id)) {
+            selectedServices.get(service.id).quantity = quantity;
+            renderSelection();
+          }
+        });
+      }
+
+      const addButton = document.createElement("button");
+      addButton.type = "button";
+      addButton.className = "service-select-button";
+      addButton.textContent = selectedServices.has(service.id) ? "Quitar" : "Agregar";
+      addButton.setAttribute("aria-pressed", String(selectedServices.has(service.id)));
+      addButton.addEventListener("click", () => {
+        if (selectedServices.has(service.id)) {
+          selectedServices.delete(service.id);
+        } else {
+          const quantityInput = actionRow.querySelector("input");
+          const quantity = service.allows_quantity
+            ? Math.max(1, Math.min(20, Number.parseInt(quantityInput?.value || "1", 10) || 1))
+            : 1;
+          selectedServices.set(service.id, { service, quantity });
+        }
+        renderCatalog(catalogServices);
+        renderSelection();
+      });
+      actionRow.appendChild(addButton);
+      card.appendChild(actionRow);
       list.appendChild(card);
     });
 
     panel.appendChild(list);
     catalogContainer.appendChild(panel);
   });
+}
+
+function renderSelection() {
+  if (!bookingSelection) return;
+  bookingSelection.replaceChildren();
+
+  const entries = Array.from(selectedServices.values());
+  if (!entries.length) {
+    addTextElement(bookingSelection, "p", "booking-empty", "Aún no has seleccionado servicios. Puedes agregarlos desde nuestro catálogo.");
+    return;
+  }
+
+  const heading = addTextElement(bookingSelection, "h3", "booking-selection-title", "Tu selección");
+  const list = document.createElement("div");
+  list.className = "booking-selected-list";
+  let totalPrice = 0;
+  let totalDuration = 0;
+  let hasVariablePrice = false;
+
+  entries.forEach(({ service, quantity }) => {
+    const row = document.createElement("div");
+    row.className = "booking-selected-item";
+    const details = document.createElement("div");
+    addTextElement(details, "strong", "booking-selected-name", service.name);
+    addTextElement(details, "span", "booking-selected-meta", `${quantity > 1 ? quantity + " × " : ""}${formatPrice(service)} · ${formatDuration(service.duration_minutes)}`);
+    row.appendChild(details);
+    addTextElement(row, "strong", "booking-selected-subtotal", moneyFormatter.format(Number(service.price || 0) * quantity));
+    list.appendChild(row);
+    totalPrice += Number(service.price || 0) * quantity;
+    totalDuration += Number(service.duration_minutes || 0) * quantity;
+    if (service.price_type === "from") hasVariablePrice = true;
+  });
+
+  bookingSelection.appendChild(heading);
+  bookingSelection.appendChild(list);
+  const totals = document.createElement("div");
+  totals.className = "booking-totals";
+  addTextElement(totals, "p", "booking-total-price", `${hasVariablePrice ? "Total estimado desde " : "Total estimado: "}${moneyFormatter.format(totalPrice)}`);
+  addTextElement(totals, "p", "booking-total-duration", `Tiempo estimado: ${formatDuration(totalDuration)}`);
+  bookingSelection.appendChild(totals);
+  addTextElement(bookingSelection, "p", "booking-next-step", "La solicitud de cita y la selección de fecha y hora se habilitarán en el siguiente paso.");
 }
 
 async function loadCatalog(supabaseClient) {
@@ -124,7 +215,9 @@ async function loadCatalog(supabaseClient) {
     return;
   }
 
-  renderCatalog(data || []);
+  catalogServices = data || [];
+  renderCatalog(catalogServices);
+  renderSelection();
   showConnectionStatus("Conexión correcta. El catálogo de servicios está actualizado.", "connection-success");
 }
 
