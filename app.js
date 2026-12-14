@@ -160,8 +160,7 @@ loadAvailableSlots(window.elizurSupabase);
 }
 async function loadAvailableSlots(supabaseClient) {
   if (!supabaseClient || !appointmentDate || !availableSlots) return;
-  if (!appointmentDate || !availableSlots) return;
-    selectedAppointmentTime = null;
+selectedAppointmentTime = null;
 
   const entries = Array.from(selectedServices.values());
 
