@@ -407,7 +407,15 @@ function renderSelection() {
   addTextElement(totals, "p", "booking-total-price", `${hasVariablePrice ? "Total estimado desde " : "Total estimado: "}${moneyFormatter.format(totalPrice)}`);
   addTextElement(totals, "p", "booking-total-duration", `Tiempo estimado: ${formatDuration(totalDuration)}`);
   bookingSelection.appendChild(totals);
-  addTextElement(bookingSelection, "p", "booking-next-step", "La solicitud de cita y la selección de fecha y hora se habilitarán en el siguiente paso.");
+  const nextStepButton = document.createElement("button");
+  nextStepButton.type = "button";
+  nextStepButton.className = "booking-continue-button";
+  nextStepButton.textContent = "CONTINUAR A FECHA Y HORARIO →";
+  nextStepButton.addEventListener("click", () => {
+    const dateTimeSection = document.querySelector(".booking-date-time");
+    if (dateTimeSection) dateTimeSection.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  bookingSelection.appendChild(nextStepButton);
 }
 
 async function loadCatalog(supabaseClient) {
