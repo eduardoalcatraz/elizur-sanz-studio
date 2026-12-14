@@ -414,6 +414,7 @@ function renderSelection() {
   nextStepButton.addEventListener("click", () => {
     const dateTimeSection = document.querySelector(".booking-date-time");
     if (dateTimeSection) {
+      dateTimeSection.hidden = false;
       dateTimeSection.classList.add("is-visible");
       dateTimeSection.scrollIntoView({ behavior: "smooth", block: "center" });
     }
