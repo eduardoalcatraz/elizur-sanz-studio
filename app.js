@@ -10,6 +10,9 @@ const catalogContainer = document.querySelector("#service-catalog");
 const bookingSelection = document.querySelector("#booking-selection");
 const appointmentDate = document.querySelector("#appointment-date");
 const availableSlots = document.querySelector("#available-slots");
+const continueBookingButton = document.querySelector("#continue-booking");
+const bookingContinueMessage = document.querySelector("#booking-continue-message");
+const bookingDetails = document.querySelector("#booking-details");
 const selectedServices = new Map();
 let catalogServices = [];
 let selectedAppointmentTime = null;
@@ -161,7 +164,13 @@ loadAvailableSlots(window.elizurSupabase);
 }
 async function loadAvailableSlots(supabaseClient) {
   if (!supabaseClient || !appointmentDate || !availableSlots) return;
-selectedAppointmentTime = null;
+
+  selectedAppointmentTime = null;
+  if (continueBookingButton) continueBookingButton.disabled = true;
+  if (bookingDetails) bookingDetails.hidden = true;
+  if (bookingContinueMessage) {
+    bookingContinueMessage.textContent = "Selecciona un horario para continuar.";
+  }
 
   const entries = Array.from(selectedServices.values());
 
@@ -222,6 +231,10 @@ const { data, error } = await supabaseClient.rpc(
 
       button.classList.add("selected");
       selectedAppointmentTime = slot.slice(0, 5);
+      if (continueBookingButton) continueBookingButton.disabled = false;
+      if (bookingContinueMessage) {
+        bookingContinueMessage.textContent = "Horario seleccionado: " + selectedAppointmentTime + ". Ya puedes continuar.";
+      }
     });
 
     availableSlots.appendChild(button);
@@ -230,6 +243,21 @@ const { data, error } = await supabaseClient.rpc(
 appointmentDate?.addEventListener("change", () => {
   loadAvailableSlots(window.elizurSupabase);
 });
+
+continueBookingButton?.addEventListener("click", () => {
+  if (!selectedServices.size || !appointmentDate?.value || !selectedAppointmentTime) {
+    if (bookingContinueMessage) {
+      bookingContinueMessage.textContent = "Primero selecciona servicios, fecha y horario.";
+    }
+    return;
+  }
+
+  if (bookingDetails) {
+    bookingDetails.hidden = false;
+    bookingDetails.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+
 function renderSelection() {
   if (!bookingSelection) return;
   bookingSelection.replaceChildren();
