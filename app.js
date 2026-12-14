@@ -413,7 +413,10 @@ function renderSelection() {
   nextStepButton.textContent = "CONTINUAR A FECHA Y HORARIO →";
   nextStepButton.addEventListener("click", () => {
     const dateTimeSection = document.querySelector(".booking-date-time");
-    if (dateTimeSection) dateTimeSection.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (dateTimeSection) {
+      dateTimeSection.classList.add("is-visible");
+      dateTimeSection.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
   });
   bookingSelection.appendChild(nextStepButton);
 }
