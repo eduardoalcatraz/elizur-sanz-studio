@@ -162,12 +162,12 @@ loadAvailableSlots(window.elizurSupabase);
     catalogContainer.appendChild(panel);
   });
 }
-async function loadAvailableSlots(supabaseClient) {
+async function loadAvailableSlots(supabaseClient, preserveBookingDetails = false) {
   if (!supabaseClient || !appointmentDate || !availableSlots) return;
 
   selectedAppointmentTime = null;
   if (continueBookingButton) continueBookingButton.disabled = true;
-  if (bookingDetails) bookingDetails.hidden = true;
+  if (bookingDetails && !preserveBookingDetails) bookingDetails.hidden = true;
   if (bookingContinueMessage) {
     bookingContinueMessage.textContent = "Selecciona un horario para continuar.";
   }
@@ -364,7 +364,7 @@ if (bookingDetails) {
       if (bookingContinueMessage) {
         bookingContinueMessage.textContent = "Tu solicitud fue enviada correctamente.";
       }
-      await loadAvailableSlots(supabaseClient);
+      await loadAvailableSlots(supabaseClient, true);
     });
   }
 }
