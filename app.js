@@ -123,10 +123,11 @@ function renderCatalog(services) {
         quantityInput.addEventListener("change", () => {
           const quantity = Math.max(1, Math.min(20, Number.parseInt(quantityInput.value, 10) || 1));
           quantityInput.value = String(quantity);
-          if (selectedServices.has(service.id)) {
-            selectedServices.get(service.id).quantity = quantity;
-            renderSelection();
-          }
+if (selectedServices.has(service.id)) {
+  selectedServices.get(service.id).quantity = quantity;
+  renderSelection();
+  loadAvailableSlots(window.elizurSupabase);
+}
         });
       }
 
