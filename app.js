@@ -527,8 +527,11 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     lastFocusedElement?.focus();
   };
 
-  gallery.addEventListener("click", (event) => {
-    const image = event.target.closest(".gallery-item img");
+  // Delegación global para que el visor funcione aunque las imágenes se carguen de forma diferida.
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const image = target.closest(".gallery-section .gallery-item img");
     if (image) openLightbox(image);
   });
 
