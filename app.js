@@ -475,3 +475,75 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     }
   });
 });
+
+
+// Visor de fotografías de la galería con navegación anterior/siguiente.
+(() => {
+  const lightbox = document.querySelector("#gallery-lightbox");
+  const lightboxImage = lightbox?.querySelector(".lightbox-image");
+  const lightboxCaption = lightbox?.querySelector(".lightbox-caption");
+  const lightboxCounter = lightbox?.querySelector(".lightbox-counter");
+  const closeButton = lightbox?.querySelector(".lightbox-close");
+  const previousButton = lightbox?.querySelector(".lightbox-prev");
+  const nextButton = lightbox?.querySelector(".lightbox-next");
+  const gallery = document.querySelector(".gallery-section");
+
+  if (!lightbox || !lightboxImage || !gallery) return;
+
+  let galleryImages = [];
+  let currentIndex = 0;
+  let lastFocusedElement = null;
+
+  const refreshImages = () => {
+    galleryImages = Array.from(gallery.querySelectorAll(".gallery-item img"));
+  };
+
+  const showImage = (index) => {
+    if (!galleryImages.length) return;
+    currentIndex = (index + galleryImages.length) % galleryImages.length;
+    const image = galleryImages[currentIndex];
+    const caption = image.closest(".gallery-item")?.querySelector("figcaption")?.textContent?.trim();
+    lightboxImage.src = image.currentSrc || image.src;
+    lightboxImage.alt = image.alt || caption || "Fotografía de Elizur Sanz Studio";
+    lightboxCaption.textContent = caption || image.alt || "";
+    lightboxCounter.textContent = (currentIndex + 1) + " / " + galleryImages.length;
+  };
+
+  const openLightbox = (image) => {
+    refreshImages();
+    currentIndex = galleryImages.indexOf(image);
+    if (currentIndex < 0) return;
+    lastFocusedElement = image;
+    showImage(currentIndex);
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    closeButton?.focus();
+  };
+
+  const closeLightbox = () => {
+    lightbox.hidden = true;
+    lightboxImage.removeAttribute("src");
+    document.body.style.overflow = "";
+    lastFocusedElement?.focus();
+  };
+
+  gallery.addEventListener("click", (event) => {
+    const image = event.target.closest(".gallery-item img");
+    if (image) openLightbox(image);
+  });
+
+  closeButton?.addEventListener("click", closeLightbox);
+  previousButton?.addEventListener("click", () => showImage(currentIndex - 1));
+  nextButton?.addEventListener("click", () => showImage(currentIndex + 1));
+
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (lightbox.hidden) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") showImage(currentIndex - 1);
+    if (event.key === "ArrowRight") showImage(currentIndex + 1);
+  });
+})();
