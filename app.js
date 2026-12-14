@@ -224,24 +224,30 @@ const { data, error } = await supabaseClient.rpc(
     button.type = "button";
     button.className = "available-slot";
     button.textContent = slot.slice(0, 5);
-    button.addEventListener("click", () => {
-      availableSlots.querySelectorAll(".available-slot").forEach(item => {
-        item.classList.remove("selected");
-      });
-
-      button.classList.add("selected");
-      selectedAppointmentTime = slot.slice(0, 5);
-      if (continueBookingButton) continueBookingButton.disabled = false;
-      if (bookingContinueMessage) {
-        bookingContinueMessage.textContent = "Horario seleccionado: " + selectedAppointmentTime + ". Ya puedes continuar.";
-      }
-    });
-
+    button.dataset.slot = slot.slice(0, 5);
     availableSlots.appendChild(button);
   });
 }
 appointmentDate?.addEventListener("change", () => {
   loadAvailableSlots(window.elizurSupabase);
+});
+
+availableSlots?.addEventListener("click", (event) => {
+  const button = event.target.closest(".available-slot");
+  if (!button || !availableSlots.contains(button)) return;
+
+  availableSlots.querySelectorAll(".available-slot").forEach(item => {
+    item.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+  selectedAppointmentTime = button.dataset.slot;
+  if (continueBookingButton) {
+    continueBookingButton.disabled = false;
+  }
+  if (bookingContinueMessage) {
+    bookingContinueMessage.textContent = "Horario seleccionado: " + selectedAppointmentTime + ". Ya puedes continuar.";
+  }
 });
 
 continueBookingButton?.addEventListener("click", () => {
