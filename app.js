@@ -83,7 +83,10 @@ function renderCatalog(services) {
     const summary = document.createElement("summary");
     summary.className = "service-category-summary";
     addTextElement(summary, "span", "service-category-name", category);
-    addTextElement(summary, "span", "service-category-count", `${items.length} ${items.length === 1 ? "opción" : "opciones"}`);
+    const selectedInCategory = items.filter(service => selectedServices.has(service.id)).length;
+    addTextElement(summary, "span", "service-category-count", selectedInCategory
+      ? `${items.length} opciones · ${selectedInCategory} seleccionadas`
+      : `${items.length} ${items.length === 1 ? "opción" : "opciones"}`);
     panel.appendChild(summary);
 
     const list = document.createElement("div");
@@ -92,6 +95,7 @@ function renderCatalog(services) {
     items.forEach((service) => {
       const card = document.createElement("article");
       card.className = service.is_addon ? "service-item service-item-addon" : "service-item";
+      if (selectedServices.has(service.id)) card.classList.add("is-selected");
 
       const top = document.createElement("div");
       top.className = "service-item-top";
@@ -138,8 +142,9 @@ if (selectedServices.has(service.id)) {
       const addButton = document.createElement("button");
       addButton.type = "button";
       addButton.className = "service-select-button";
-      addButton.textContent = selectedServices.has(service.id) ? "Quitar" : "Agregar";
+      addButton.textContent = selectedServices.has(service.id) ? "Agregado ✓" : "Agregar";
       addButton.setAttribute("aria-pressed", String(selectedServices.has(service.id)));
+      if (selectedServices.has(service.id)) addButton.classList.add("is-selected");
       addButton.addEventListener("click", () => {
         if (selectedServices.has(service.id)) {
           selectedServices.delete(service.id);
