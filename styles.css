@@ -733,33 +733,46 @@ footer p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  min-height: 48px;
-  padding: 13px 24px;
-  border: 1px solid #c7a879;
-  border-radius: 3px;
-  background: #a88d68;
-  color: #fffdf9;
+  gap: 14px;
+  min-width: 280px;
+  min-height: 54px;
+  padding: 15px 30px;
+  border: 1px solid #d8bd91;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d9c19b 0%, #b5966c 100%);
+  color: #29251f;
   font: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
   cursor: pointer;
-  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.booking-continue-button span {
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 180ms ease;
 }
 
 .booking-continue-button:not(:disabled):hover {
   transform: translateY(-2px);
-  background: #b99d76;
-  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, #ead7b8 0%, #c5a77d 100%);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.booking-continue-button:not(:disabled):hover span {
+  transform: translateX(4px);
 }
 
 .booking-continue-button:disabled {
-  border-color: #6d6254;
-  background: #62594e;
-  color: #c7bfb3;
+  border-color: #746957;
+  background: #514b42;
+  color: #c7beb0;
   cursor: not-allowed;
-  opacity: 0.7;
+  box-shadow: none;
+  opacity: 0.8;
 }
 
 .booking-continue-message {
