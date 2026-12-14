@@ -16,6 +16,7 @@ const bookingDetails = document.querySelector("#booking-details");
 const selectedServices = new Map();
 let catalogServices = [];
 let selectedAppointmentTime = null;
+let slotsRequestSequence = 0;
 
 if (footer) {
   footer.innerHTML = `© ${new Date().getFullYear()} ELIZUR SANZ STUDIO. Todos los derechos reservados.`;
@@ -165,6 +166,8 @@ loadAvailableSlots(window.elizurSupabase);
 async function loadAvailableSlots(supabaseClient, preserveBookingDetails = false) {
   if (!supabaseClient || !appointmentDate || !availableSlots) return;
 
+  const requestId = ++slotsRequestSequence;
+  const requestedDate = appointmentDate.value;
   selectedAppointmentTime = null;
   if (continueBookingButton) continueBookingButton.disabled = true;
   if (bookingDetails && !preserveBookingDetails) bookingDetails.hidden = true;
