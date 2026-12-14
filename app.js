@@ -146,7 +146,7 @@ function renderCatalog(services) {
         }
         renderCatalog(catalogServices);
         renderSelection();
-        loadAvailableSlots();
+loadAvailableSlots(window.elizurSupabase);
       });
       actionRow.appendChild(addButton);
       card.appendChild(actionRow);
