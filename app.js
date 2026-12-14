@@ -373,7 +373,9 @@ if (bookingDetails) {
           price: Number(service.price || 0),
           priceType: service.price_type,
           duration: Number(service.duration_minutes || 0)
-        }))
+        })),
+        totalDuration: entries.reduce((total, { service, quantity }) =>
+          total + Number(service.duration_minutes || 0) * quantity, 0)
       };
       const confirmation = document.createElement("section");
       confirmation.className = "booking-confirmation";
@@ -388,7 +390,15 @@ if (bookingDetails) {
       const eyebrow = addTextElement(confirmation, "p", "booking-confirmation-eyebrow", "ELIZUR SANZ STUDIO");
       const heading = addTextElement(confirmation, "h3", "booking-confirmation-title", "¡Gracias por elegirnos!");
       const intro = addTextElement(confirmation, "p", "booking-confirmation-intro", "Tu solicitud de cita fue recibida correctamente.");
-      const status = addTextElement(confirmation, "p", "booking-confirmation-status", "PENDIENTE DE CONFIRMACIÓN");
+      const appointmentStatus = String(appointment.status || "pending").toLowerCase();
+      const statusLabel = appointmentStatus === "confirmed"
+        ? "CITA CONFIRMADA"
+        : appointmentStatus === "cancelled"
+          ? "SOLICITUD CANCELADA"
+          : appointmentStatus === "pending"
+            ? "PENDIENTE DE CONFIRMACIÓN"
+            : "SOLICITUD RECIBIDA";
+      const status = addTextElement(confirmation, "p", "booking-confirmation-status", statusLabel);
 
       const folio = document.createElement("div");
       folio.className = "booking-confirmation-folio";
@@ -406,8 +416,9 @@ if (bookingDetails) {
       addTextElement(dateInfo, "span", "booking-confirmation-label", "Fecha");
       addTextElement(dateInfo, "strong", "booking-confirmation-value", readableDate);
       const timeInfo = document.createElement("div");
-      addTextElement(timeInfo, "span", "booking-confirmation-label", "Horario");
-      addTextElement(timeInfo, "strong", "booking-confirmation-value", bookingSnapshot.time);
+      addTextElement(timeInfo, "span", "booking-confirmation-label", "Horario y duración aproximada");
+      addTextElement(timeInfo, "strong", "booking-confirmation-value",
+        bookingSnapshot.time + " · " + formatDuration(bookingSnapshot.totalDuration));
       appointmentInfo.append(dateInfo, timeInfo);
       confirmation.appendChild(appointmentInfo);
 
