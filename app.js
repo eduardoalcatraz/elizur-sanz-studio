@@ -362,13 +362,85 @@ if (bookingDetails) {
         return;
       }
 
-      const appointment = data || {};
-      bookingForm.reset();
-      submitButton.disabled = true;
-      submitButton.textContent = "SOLICITUD REGISTRADA";
-      resultMessage.textContent = "¡Gracias! Tu solicitud fue registrada. Folio: " +
-        (appointment.folio || "pendiente") +
-        ". Estado: pendiente de confirmación.";
+      const appointment = Array.isArray(data) ? (data[0] || {}) : (data || {});
+      const bookingSnapshot = {
+        name: customerName,
+        date: appointmentDate.value,
+        time: selectedAppointmentTime,
+        services: entries.map(({ service, quantity }) => ({
+          name: service.name,
+          quantity,
+          price: Number(service.price || 0),
+          priceType: service.price_type,
+          duration: Number(service.duration_minutes || 0)
+        }))
+      };
+      const confirmation = document.createElement("section");
+      confirmation.className = "booking-confirmation";
+      confirmation.setAttribute("role", "status");
+      confirmation.setAttribute("aria-live", "polite");
+
+      const confirmationMark = document.createElement("div");
+      confirmationMark.className = "booking-confirmation-mark";
+      confirmationMark.textContent = "✓";
+      confirmation.appendChild(confirmationMark);
+
+      const eyebrow = addTextElement(confirmation, "p", "booking-confirmation-eyebrow", "ELIZUR SANZ STUDIO");
+      const heading = addTextElement(confirmation, "h3", "booking-confirmation-title", "¡Gracias por elegirnos!");
+      const intro = addTextElement(confirmation, "p", "booking-confirmation-intro", "Tu solicitud de cita fue recibida correctamente.");
+      const status = addTextElement(confirmation, "p", "booking-confirmation-status", "PENDIENTE DE CONFIRMACIÓN");
+
+      const folio = document.createElement("div");
+      folio.className = "booking-confirmation-folio";
+      addTextElement(folio, "span", "booking-confirmation-label", "Tu folio de solicitud");
+      addTextElement(folio, "strong", "booking-confirmation-code", appointment.folio || "En proceso");
+      confirmation.appendChild(folio);
+
+      const appointmentInfo = document.createElement("div");
+      appointmentInfo.className = "booking-confirmation-info";
+      const [year, month, day] = bookingSnapshot.date.split("-").map(Number);
+      const readableDate = new Date(year, month - 1, day).toLocaleDateString("es-MX", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+      const dateInfo = document.createElement("div");
+      addTextElement(dateInfo, "span", "booking-confirmation-label", "Fecha");
+      addTextElement(dateInfo, "strong", "booking-confirmation-value", readableDate);
+      const timeInfo = document.createElement("div");
+      addTextElement(timeInfo, "span", "booking-confirmation-label", "Horario");
+      addTextElement(timeInfo, "strong", "booking-confirmation-value", bookingSnapshot.time);
+      appointmentInfo.append(dateInfo, timeInfo);
+      confirmation.appendChild(appointmentInfo);
+
+      const serviceList = document.createElement("div");
+      serviceList.className = "booking-confirmation-services";
+      addTextElement(serviceList, "h4", "booking-confirmation-subtitle", "Servicios solicitados");
+      let estimatedTotal = 0;
+      let hasFromPrice = false;
+      bookingSnapshot.services.forEach((service) => {
+        const line = document.createElement("div");
+        line.className = "booking-confirmation-service";
+        addTextElement(line, "span", "booking-confirmation-service-name",
+          (service.quantity > 1 ? service.quantity + " × " : "") + service.name);
+        const subtotal = service.price * service.quantity;
+        estimatedTotal += subtotal;
+        if (service.priceType === "from") hasFromPrice = true;
+        addTextElement(line, "strong", "booking-confirmation-service-price",
+          (service.priceType === "from" ? "Desde " : "") + moneyFormatter.format(subtotal));
+        serviceList.appendChild(line);
+      });
+      confirmation.appendChild(serviceList);
+
+      const total = document.createElement("div");
+      total.className = "booking-confirmation-total";
+      addTextElement(total, "span", "booking-confirmation-label",
+        hasFromPrice ? "Total estimado desde" : "Total estimado");
+      addTextElement(total, "strong", "booking-confirmation-total-value", moneyFormatter.format(estimatedTotal));
+      confirmation.appendChild(total);
+
+      addTextElement(confirmation, "p", "booking-confirmation-note",
+        "Te contactaremos por WhatsApp para confirmar los detalles de tu cita. Conserva tu folio.");
+      bookingDetails.insertBefore(confirmation, bookingForm);
+      bookingForm.hidden = true;
       if (bookingContinueMessage) {
         bookingContinueMessage.textContent = "Tu solicitud fue enviada correctamente.";
       }
