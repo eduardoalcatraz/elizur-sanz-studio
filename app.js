@@ -246,7 +246,14 @@ availableSlots?.addEventListener("click", (event) => {
     continueBookingButton.disabled = false;
   }
   if (bookingContinueMessage) {
-    bookingContinueMessage.textContent = "Horario seleccionado: " + selectedAppointmentTime + ". Ya puedes continuar.";
+    const [year, month, day] = appointmentDate.value.split("-").map(Number);
+    const selectedDate = new Date(year, month - 1, day).toLocaleDateString("es-MX", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+    bookingContinueMessage.textContent = "Fecha seleccionada: " + selectedDate + " · Horario seleccionado: " + selectedAppointmentTime + ". Ya puedes continuar.";
   }
 });
 
