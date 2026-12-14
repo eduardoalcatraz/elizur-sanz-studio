@@ -587,7 +587,12 @@ footer p {
 }
 
 /* Selector de fecha y horarios — estilo elegante Elizur Sanz */
+.booking-date-time.is-visible {
+  display: grid;
+}
+
 .booking-date-time {
+  display: none;
   max-width: 850px;
   margin: 24px auto 0;
   padding: 26px;
