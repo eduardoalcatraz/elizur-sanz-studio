@@ -95,19 +95,23 @@
         </p>
       </div>
       <div id="booking-details" class="booking-details" hidden>
-        <h3>Datos para tu solicitud</h3>
+        <div class="booking-form-heading">
+          <p class="booking-form-eyebrow">UN ÚLTIMO PASO</p>
+          <h3>Cuéntanos cómo contactarte.</h3>
+          <p>Déjanos tus datos para registrar tu solicitud y dar seguimiento a tu cita.</p>
+        </div>
         <div class="booking-form-grid">
           <label>
-            Nombre completo
-            <input type="text" id="booking-customer-name" name="customer-name" autocomplete="name" maxlength="120" required>
+            Nombre completo <span class="booking-required">*</span>
+            <input type="text" id="booking-customer-name" name="customer-name" autocomplete="name" maxlength="120" placeholder="Escribe tu nombre" required>
           </label>
           <label>
-            Número de WhatsApp
-            <input type="tel" id="booking-customer-phone" name="customer-phone" autocomplete="tel" inputmode="tel" maxlength="20" required>
+            Número de WhatsApp <span class="booking-required">*</span>
+            <input type="tel" id="booking-customer-phone" name="customer-phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="Ej. 921 123 4567" required>
           </label>
           <label class="booking-form-notes">
-            Comentarios adicionales (opcional)
-            <textarea id="booking-customer-notes" name="customer-notes" rows="3" maxlength="1000"></textarea>
+            Comentarios adicionales <span class="booking-optional">(opcional)</span>
+            <textarea id="booking-customer-notes" name="customer-notes" rows="3" maxlength="1000" placeholder="¿Hay algo que debamos saber antes de tu cita?"></textarea>
           </label>
         </div>
         <p class="booking-form-note">En el siguiente paso conectaremos estos datos con el envío seguro de tu solicitud.</p>
