@@ -225,7 +225,7 @@ const { data, error } = await supabaseClient.rpc(
   });
 }
 appointmentDate?.addEventListener("change", () => {
-  loadAvailableSlots();
+  loadAvailableSlots(window.elizurSupabase);
 });
 function renderSelection() {
   if (!bookingSelection) return;
