@@ -8,6 +8,8 @@ const footer = document.querySelector("footer");
 const connectionStatus = document.querySelector("#connection-status");
 const catalogContainer = document.querySelector("#service-catalog");
 const bookingSelection = document.querySelector("#booking-selection");
+const appointmentDate = document.querySelector("#appointment-date");
+const availableSlots = document.querySelector("#available-slots");
 const selectedServices = new Map();
 let catalogServices = [];
 
@@ -144,6 +146,7 @@ function renderCatalog(services) {
         }
         renderCatalog(catalogServices);
         renderSelection();
+        loadAvailableSlots();
       });
       actionRow.appendChild(addButton);
       card.appendChild(actionRow);
@@ -154,7 +157,76 @@ function renderCatalog(services) {
     catalogContainer.appendChild(panel);
   });
 }
+async function loadAvailableSlots(supabaseClient) {
+  if (!supabaseClient || !appointmentDate || !availableSlots) return;
+  if (!appointmentDate || !availableSlots) return;
 
+  const entries = Array.from(selectedServices.values());
+
+  if (!entries.length) {
+    appointmentDate.disabled = true;
+    availableSlots.replaceChildren();
+    addTextElement(availableSlots, "p", "", "Primero selecciona tus servicios.");
+    return;
+  }
+
+  const totalDuration = entries.reduce(
+    (total, { service, quantity }) =>
+      total + Number(service.duration_minutes || 0) * quantity,
+    0
+  );
+
+  appointmentDate.disabled = false;
+
+  if (!appointmentDate.value) {
+    availableSlots.replaceChildren();
+    addTextElement(availableSlots, "p", "", "Selecciona una fecha para consultar los horarios.");
+    return;
+  }
+
+  availableSlots.replaceChildren();
+  addTextElement(availableSlots, "p", "", "Consultando horarios disponibles...");
+
+  const { data, error } = await supabase.rpc(
+    "available_slots_by_duration",
+    {
+      p_duration_minutes: totalDuration,
+      p_date: appointmentDate.value
+    }
+  );
+
+  availableSlots.replaceChildren();
+
+  if (error) {
+    addTextElement(availableSlots, "p", "", "No fue posible consultar los horarios. Intenta nuevamente.");
+    console.error("Error al consultar horarios:", error);
+    return;
+  }
+
+  if (!data || !data.length) {
+    addTextElement(availableSlots, "p", "", "No hay horarios disponibles para esta fecha.");
+    return;
+  }
+
+  data.forEach(({ slot }) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "available-slot";
+    button.textContent = slot.slice(0, 5);
+    button.addEventListener("click", () => {
+      availableSlots.querySelectorAll(".available-slot").forEach(item => {
+        item.classList.remove("selected");
+      });
+
+      button.classList.add("selected");
+    });
+
+    availableSlots.appendChild(button);
+  });
+}
+appointmentDate?.addEventListener("change", () => {
+  loadAvailableSlots();
+});
 function renderSelection() {
   if (!bookingSelection) return;
   bookingSelection.replaceChildren();
