@@ -58,6 +58,63 @@
 
 
 
+    <section id="reservar">
+      <div class="booking-heading">
+        <p class="eyebrow">ELIZUR SANZ STUDIO</p>
+        <h2>Reserva tu momento.</h2>
+        <p>Selecciona los servicios que deseas y consulta el precio y tiempo estimados.</p>
+      </div>
+      <div id="booking-selection" class="booking-selection" aria-live="polite">
+        <p class="booking-empty">Aún no has seleccionado servicios. Puedes agregarlos desde nuestro catálogo.</p>
+      </div>
+      <div class="booking-date-time" hidden>
+  <div class="booking-field">
+    <label for="appointment-date">Fecha de tu cita</label>
+    <input
+      type="date"
+      id="appointment-date"
+      name="appointment-date"
+      disabled
+    >
+  </div>
+
+  <div class="booking-field">
+    <label>Horarios disponibles</label>
+    <div id="available-slots" class="available-slots" aria-live="polite">
+      <p>Primero selecciona tus servicios y una fecha.</p>
+    </div>
+  </div>
+</div>
+      <div class="booking-continue">
+        <button type="button" id="continue-booking" class="booking-continue-button" disabled>
+          CONTINUAR CON LA RESERVA <span aria-hidden="true">→</span>
+        </button>
+        <p id="booking-continue-message" class="booking-continue-message" aria-live="polite">
+          Selecciona tus servicios, una fecha y un horario para continuar.
+        </p>
+      </div>
+      <div id="booking-details" class="booking-details" hidden>
+        <h3>Datos para tu solicitud</h3>
+        <div class="booking-form-grid">
+          <label>
+            Nombre completo
+            <input type="text" id="booking-customer-name" name="customer-name" autocomplete="name" maxlength="120" required>
+          </label>
+          <label>
+            Número de WhatsApp
+            <input type="tel" id="booking-customer-phone" name="customer-phone" autocomplete="tel" inputmode="tel" maxlength="20" required>
+          </label>
+          <label class="booking-form-notes">
+            Comentarios adicionales (opcional)
+            <textarea id="booking-customer-notes" name="customer-notes" rows="3" maxlength="1000"></textarea>
+          </label>
+        </div>
+        <p class="booking-form-note">En el siguiente paso conectaremos estos datos con el envío seguro de tu solicitud.</p>
+      </div>
+      <p class="booking-note">Los precios marcados «Desde» son estimados y pueden variar según el trabajo requerido. Los complementos se agregan junto con su servicio principal.</p>
+      <p id="connection-status" class="connection-status" role="status" aria-live="polite">Comprobando conexión con el sistema...</p>
+    </section>
+
     <section id="galeria" class="gallery-section">
       <div class="gallery-heading">
         <p class="eyebrow">ELIZUR SANZ STUDIO</p>
@@ -138,62 +195,6 @@
       </div>
     </section>
 
-    <section id="reservar">
-      <div class="booking-heading">
-        <p class="eyebrow">ELIZUR SANZ STUDIO</p>
-        <h2>Reserva tu momento.</h2>
-        <p>Selecciona los servicios que deseas y consulta el precio y tiempo estimados.</p>
-      </div>
-      <div id="booking-selection" class="booking-selection" aria-live="polite">
-        <p class="booking-empty">Aún no has seleccionado servicios. Puedes agregarlos desde nuestro catálogo.</p>
-      </div>
-      <div class="booking-date-time">
-  <div class="booking-field">
-    <label for="appointment-date">Fecha de tu cita</label>
-    <input
-      type="date"
-      id="appointment-date"
-      name="appointment-date"
-      disabled
-    >
-  </div>
-
-  <div class="booking-field">
-    <label>Horarios disponibles</label>
-    <div id="available-slots" class="available-slots" aria-live="polite">
-      <p>Primero selecciona tus servicios y una fecha.</p>
-    </div>
-  </div>
-</div>
-      <div class="booking-continue">
-        <button type="button" id="continue-booking" class="booking-continue-button" disabled>
-          CONTINUAR CON LA RESERVA <span aria-hidden="true">→</span>
-        </button>
-        <p id="booking-continue-message" class="booking-continue-message" aria-live="polite">
-          Selecciona tus servicios, una fecha y un horario para continuar.
-        </p>
-      </div>
-      <div id="booking-details" class="booking-details" hidden>
-        <h3>Datos para tu solicitud</h3>
-        <div class="booking-form-grid">
-          <label>
-            Nombre completo
-            <input type="text" id="booking-customer-name" name="customer-name" autocomplete="name" maxlength="120" required>
-          </label>
-          <label>
-            Número de WhatsApp
-            <input type="tel" id="booking-customer-phone" name="customer-phone" autocomplete="tel" inputmode="tel" maxlength="20" required>
-          </label>
-          <label class="booking-form-notes">
-            Comentarios adicionales (opcional)
-            <textarea id="booking-customer-notes" name="customer-notes" rows="3" maxlength="1000"></textarea>
-          </label>
-        </div>
-        <p class="booking-form-note">En el siguiente paso conectaremos estos datos con el envío seguro de tu solicitud.</p>
-      </div>
-      <p class="booking-note">Los precios marcados «Desde» son estimados y pueden variar según el trabajo requerido. Los complementos se agregan junto con su servicio principal.</p>
-      <p id="connection-status" class="connection-status" role="status" aria-live="polite">Comprobando conexión con el sistema...</p>
-    </section>
   </main>
 
   <footer>
