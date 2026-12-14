@@ -999,3 +999,9 @@ footer p {
 .booking-date-time:not(.is-visible) {
   display: none;
 }
+
+
+/* El atributo hidden debe ocultar el calendario incluso ante reglas de display */
+.booking-date-time[hidden] {
+  display: none !important;
+}
