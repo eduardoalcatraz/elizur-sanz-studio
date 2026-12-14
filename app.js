@@ -373,40 +373,78 @@ function renderSelection() {
   if (!bookingSelection) return;
   bookingSelection.replaceChildren();
 
-  const entries = Array.from(selectedServices.values());
+  const entries = Array.from(selectedServices.entries());
   if (!entries.length) {
-    addTextElement(bookingSelection, "p", "booking-empty", "Aún no has seleccionado servicios. Puedes agregarlos desde nuestro catálogo.");
+    const empty = document.createElement("div");
+    empty.className = "booking-empty-state";
+    addTextElement(empty, "span", "booking-empty-icon", "✧");
+    addTextElement(empty, "p", "booking-empty", "Aún no has seleccionado servicios.");
+    addTextElement(empty, "p", "booking-empty-hint", "Explora nuestro catálogo y agrega los servicios que deseas disfrutar.");
+    bookingSelection.appendChild(empty);
     return;
   }
 
-  const heading = addTextElement(bookingSelection, "h3", "booking-selection-title", "Tu selección");
+  const headingWrap = document.createElement("div");
+  headingWrap.className = "booking-selection-heading";
+  const heading = addTextElement(headingWrap, "h3", "booking-selection-title", "Resumen de tu experiencia");
+  addTextElement(headingWrap, "p", "booking-selection-subtitle", `${entries.length} ${entries.length === 1 ? "servicio seleccionado" : "servicios seleccionados"}`);
+  bookingSelection.appendChild(headingWrap);
+
   const list = document.createElement("div");
   list.className = "booking-selected-list";
   let totalPrice = 0;
   let totalDuration = 0;
   let hasVariablePrice = false;
 
-  entries.forEach(({ service, quantity }) => {
-    const row = document.createElement("div");
+  entries.forEach(([serviceId, entry]) => {
+    const { service, quantity } = entry;
+    const row = document.createElement("article");
     row.className = "booking-selected-item";
+
     const details = document.createElement("div");
+    details.className = "booking-selected-details";
     addTextElement(details, "strong", "booking-selected-name", service.name);
-    addTextElement(details, "span", "booking-selected-meta", `${quantity > 1 ? quantity + " × " : ""}${formatPrice(service)} · ${formatDuration(service.duration_minutes)}`);
-    row.appendChild(details);
-    addTextElement(row, "strong", "booking-selected-subtotal", moneyFormatter.format(Number(service.price || 0) * quantity));
+    const metaParts = [];
+    if (quantity > 1) metaParts.push(`Cantidad: ${quantity}`);
+    metaParts.push(formatDuration(Number(service.duration_minutes || 0)) || "Duración por confirmar");
+    addTextElement(details, "span", "booking-selected-meta", metaParts.join(" · "));
+
+    const amount = document.createElement("div");
+    amount.className = "booking-selected-amount";
+    const subtotal = Number(service.price || 0) * quantity;
+    addTextElement(amount, "strong", "booking-selected-subtotal", `${service.price_type === "from" ? "Desde " : ""}${moneyFormatter.format(subtotal)}`);
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "booking-remove-button";
+    removeButton.textContent = "Quitar";
+    removeButton.setAttribute("aria-label", `Quitar ${service.name} del resumen`);
+    removeButton.addEventListener("click", () => {
+      selectedServices.delete(serviceId);
+      renderCatalog(catalogServices);
+      renderSelection();
+      loadAvailableSlots(window.elizurSupabase);
+    });
+    amount.appendChild(removeButton);
+    row.append(details, amount);
     list.appendChild(row);
-    totalPrice += Number(service.price || 0) * quantity;
+
+    totalPrice += subtotal;
     totalDuration += Number(service.duration_minutes || 0) * quantity;
     if (service.price_type === "from") hasVariablePrice = true;
   });
 
-  bookingSelection.appendChild(heading);
   bookingSelection.appendChild(list);
   const totals = document.createElement("div");
   totals.className = "booking-totals";
-  addTextElement(totals, "p", "booking-total-price", `${hasVariablePrice ? "Total estimado desde " : "Total estimado: "}${moneyFormatter.format(totalPrice)}`);
-  addTextElement(totals, "p", "booking-total-duration", `Tiempo estimado: ${formatDuration(totalDuration)}`);
+  const totalLabel = hasVariablePrice ? "Total estimado desde" : "Total estimado";
+  addTextElement(totals, "span", "booking-total-label", totalLabel);
+  addTextElement(totals, "strong", "booking-total-price", moneyFormatter.format(totalPrice));
+  addTextElement(totals, "p", "booking-total-duration", `Tiempo aproximado de tu cita: ${formatDuration(totalDuration)}`);
+  if (hasVariablePrice) {
+    addTextElement(totals, "p", "booking-variable-note", "El importe final de los servicios con precio «Desde» se confirma según el trabajo requerido.");
+  }
   bookingSelection.appendChild(totals);
+
   const nextStepButton = document.createElement("button");
   nextStepButton.type = "button";
   nextStepButton.className = "booking-continue-button";
