@@ -220,6 +220,7 @@ const { data, error } = await supabaseClient.rpc(
       });
 
       button.classList.add("selected");
+      selectedAppointmentTime = slot.slice(0, 5);
     });
 
     availableSlots.appendChild(button);
