@@ -1511,3 +1511,114 @@ nav a:focus-visible::after {
     margin-top: 20px;
   }
 }
+
+
+/* Refinamiento visual del catálogo y estado de servicios seleccionados */
+.service-category {
+  margin: 0 0 14px;
+  overflow: hidden;
+  border: 1px solid #e2dcd2;
+  border-radius: 3px;
+  background: #fbfaf8;
+  box-shadow: 0 5px 18px rgba(42, 36, 29, .035);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.service-category[open] {
+  border-color: #cfc2b1;
+  box-shadow: 0 8px 24px rgba(42, 36, 29, .06);
+}
+.service-category-summary {
+  min-height: 72px;
+  transition: background .2s ease;
+}
+.service-category-summary:hover {
+  background: #f2eee8;
+}
+.service-category-count {
+  margin-left: auto;
+  text-align: right;
+  letter-spacing: .15px;
+}
+.service-list {
+  padding: 0 22px 20px;
+}
+.service-item {
+  margin: 0;
+  padding: 19px 14px;
+  border-top: 1px solid #e8e2d9;
+  border-left: 2px solid transparent;
+  transition: background .2s ease, border-color .2s ease;
+}
+.service-item:hover {
+  background: #f7f4ef;
+}
+.service-item.is-selected {
+  border-left-color: #a58c6c;
+  background: #f1ece4;
+}
+.service-item-name {
+  color: #292723;
+  font-size: 14px;
+  letter-spacing: .1px;
+}
+.service-item-price {
+  color: #806b51;
+}
+.service-addon-label {
+  border-radius: 2px;
+  background: #f3eee7;
+}
+.service-quantity-input {
+  min-height: 36px;
+  border-radius: 2px;
+  text-align: center;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.service-quantity-input:focus {
+  outline: none;
+  border-color: #9a8264;
+  box-shadow: 0 0 0 3px rgba(154, 130, 100, .13);
+}
+.service-select-button {
+  min-height: 36px;
+  min-width: 104px;
+  border-radius: 2px;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.service-select-button:hover {
+  border-color: #a58c6c;
+  background: #51483d;
+}
+.service-select-button.is-selected {
+  border-color: #bca98f;
+  background: #e8dfd2;
+  color: #514332;
+}
+.service-select-button.is-selected:hover {
+  background: #ded2c1;
+}
+@media (max-width: 600px) {
+  .service-category-summary {
+    min-height: 66px;
+    padding: 17px 15px;
+  }
+  .service-category-name {
+    font-size: 19px;
+  }
+  .service-category-count {
+    max-width: 125px;
+    white-space: normal;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .service-list {
+    padding: 0 10px 12px;
+  }
+  .service-item {
+    padding: 16px 9px;
+  }
+  .service-item-actions {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
