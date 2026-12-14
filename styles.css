@@ -994,3 +994,8 @@ footer p {
     letter-spacing: .3px;
   }
 }
+
+/* Mantener oculto el calendario hasta pulsar continuar */
+.booking-date-time:not(.is-visible) {
+  display: none;
+}
