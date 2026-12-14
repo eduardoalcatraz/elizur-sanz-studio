@@ -145,6 +145,24 @@
           Selecciona tus servicios, una fecha y un horario para continuar.
         </p>
       </div>
+      <div id="booking-details" class="booking-details" hidden>
+        <h3>Datos para tu solicitud</h3>
+        <div class="booking-form-grid">
+          <label>
+            Nombre completo
+            <input type="text" id="booking-customer-name" name="customer-name" autocomplete="name" maxlength="120" required>
+          </label>
+          <label>
+            Número de WhatsApp
+            <input type="tel" id="booking-customer-phone" name="customer-phone" autocomplete="tel" inputmode="tel" maxlength="20" required>
+          </label>
+          <label class="booking-form-notes">
+            Comentarios adicionales (opcional)
+            <textarea id="booking-customer-notes" name="customer-notes" rows="3" maxlength="1000"></textarea>
+          </label>
+        </div>
+        <p class="booking-form-note">En el siguiente paso conectaremos estos datos con el envío seguro de tu solicitud.</p>
+      </div>
       <p class="booking-note">Los precios marcados «Desde» son estimados y pueden variar según el trabajo requerido. Los complementos se agregan junto con su servicio principal.</p>
       <p id="connection-status" class="connection-status" role="status" aria-live="polite">Comprobando conexión con el sistema...</p>
     </section>
