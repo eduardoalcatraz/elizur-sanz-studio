@@ -1945,3 +1945,131 @@ iframe {
     letter-spacing: 1px;
   }
 }
+
+/* Presentación editorial de Nuestro estudio */
+.about-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 7vw, 90px);
+  background: #f5f3ef;
+}
+.about-image-wrap {
+  position: relative;
+  min-width: 0;
+  min-height: 460px;
+  overflow: hidden;
+  background: #e5dfd5;
+}
+.about-image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  object-fit: cover;
+}
+.about-image-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 13px 18px;
+  background: rgba(34, 32, 29, .88);
+  color: #f2e8d9;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+}
+.about-content {
+  max-width: 570px;
+  text-align: left;
+}
+.about-content .eyebrow {
+  line-height: 1.8;
+  letter-spacing: 2.4px;
+}
+.about-content h2 {
+  margin: 18px 0;
+  color: #26231f;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.15;
+}
+.about-intro {
+  margin: 0 0 13px;
+  color: #6e5b46 !important;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  line-height: 1.55 !important;
+}
+.about-description {
+  margin: 0;
+  color: #77716a;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 30px 0;
+  padding: 20px 0;
+  border-top: 1px solid #ded6ca;
+  border-bottom: 1px solid #ded6ca;
+}
+.about-values div {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.about-values span {
+  color: #a18b6d;
+  font-family: Georgia, serif;
+  font-size: 18px;
+}
+.about-values p {
+  margin: 0;
+  color: #514a41 !important;
+  font-size: 11px;
+  line-height: 1.5 !important;
+}
+.about-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid #a18b6d;
+  color: #514332;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-decoration: none;
+  transition: color .2s ease, gap .2s ease;
+}
+.about-cta:hover {
+  gap: 24px;
+  color: #a18b6d;
+}
+@media (max-width: 700px) {
+  .about-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .about-image-wrap,
+  .about-image-wrap img {
+    min-height: 0;
+    height: min(105vw, 440px);
+  }
+  .about-content {
+    max-width: none;
+  }
+}
+@media (max-width: 420px) {
+  .about-values {
+    gap: 8px;
+  }
+  .about-values p {
+    font-size: 10px;
+  }
+  .about-content h2 {
+    font-size: 34px;
+  }
+}
