@@ -12,6 +12,7 @@ const appointmentDate = document.querySelector("#appointment-date");
 const availableSlots = document.querySelector("#available-slots");
 const selectedServices = new Map();
 let catalogServices = [];
+let selectedAppointmentTime = null;
 
 if (footer) {
   footer.innerHTML = `© ${new Date().getFullYear()} ELIZUR SANZ STUDIO. Todos los derechos reservados.`;
