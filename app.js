@@ -264,6 +264,104 @@ continueBookingButton?.addEventListener("click", () => {
   }
 });
 
+/* Formulario de envío de solicitud de cita. */
+if (bookingDetails) {
+  const customerNameInput = bookingDetails.querySelector("#booking-customer-name");
+  const customerPhoneInput = bookingDetails.querySelector("#booking-customer-phone");
+  const customerNotesInput = bookingDetails.querySelector("#booking-customer-notes");
+  const bookingFields = bookingDetails.querySelector(".booking-form-grid");
+  const bookingNote = bookingDetails.querySelector(".booking-form-note");
+
+  if (bookingFields && customerNameInput && customerPhoneInput && customerNotesInput) {
+    const bookingForm = document.createElement("form");
+    bookingForm.id = "booking-request-form";
+    bookingForm.noValidate = false;
+    bookingFields.parentNode.insertBefore(bookingForm, bookingFields);
+    bookingForm.appendChild(bookingFields);
+
+    const submitButton = document.createElement("button");
+    submitButton.type = "submit";
+    submitButton.className = "booking-continue-button booking-submit-button";
+    submitButton.textContent = "ENVIAR SOLICITUD DE CITA";
+    bookingForm.appendChild(submitButton);
+
+    const resultMessage = document.createElement("p");
+    resultMessage.className = "booking-continue-message";
+    resultMessage.setAttribute("role", "status");
+    resultMessage.setAttribute("aria-live", "polite");
+    bookingForm.appendChild(resultMessage);
+
+    if (bookingNote) {
+      bookingNote.textContent = "Al enviar, tu solicitud quedará registrada y el horario se bloqueará mientras se confirma tu cita.";
+    }
+
+    bookingForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const customerName = customerNameInput.value.trim();
+      const customerPhone = customerPhoneInput.value.trim();
+      const customerNotes = customerNotesInput.value.trim();
+      const supabaseClient = window.elizurSupabase;
+
+      if (!customerName || !customerPhone) {
+        resultMessage.textContent = "Completa tu nombre y número de WhatsApp.";
+        return;
+      }
+
+      if (!selectedServices.size || !appointmentDate.value || !selectedAppointmentTime) {
+        resultMessage.textContent = "La selección de servicios, fecha u horario cambió. Vuelve a seleccionarlos.";
+        return;
+      }
+
+      if (!supabaseClient) {
+        resultMessage.textContent = "No hay conexión con el sistema. Intenta nuevamente.";
+        return;
+      }
+
+      const entries = Array.from(selectedServices.values());
+      const serviceIds = entries.map(({ service }) => Number(service.id));
+      const quantities = entries.map(({ quantity }) => Number(quantity));
+
+      submitButton.disabled = true;
+      submitButton.textContent = "ENVIANDO SOLICITUD...";
+      resultMessage.textContent = "Estamos registrando tu solicitud. Por favor espera.";
+
+      const { data, error } = await supabaseClient.rpc("create_appointment", {
+        p_service_ids: serviceIds,
+        p_customer_name: customerName,
+        p_phone: customerPhone,
+        p_appointment_date: appointmentDate.value,
+        p_start_time: selectedAppointmentTime,
+        p_notes: customerNotes || null,
+        p_quantities: quantities
+      });
+
+      if (error) {
+        console.error("Error al registrar la cita:", error);
+        resultMessage.textContent = error.message.includes("reserv")
+          ? "Ese horario ya no está disponible. Selecciona otro horario."
+          : "No fue posible registrar la solicitud. " + error.message;
+        submitButton.disabled = false;
+        submitButton.textContent = "ENVIAR SOLICITUD DE CITA";
+        await loadAvailableSlots(supabaseClient);
+        return;
+      }
+
+      const appointment = data || {};
+      bookingForm.reset();
+      submitButton.disabled = true;
+      submitButton.textContent = "SOLICITUD REGISTRADA";
+      resultMessage.textContent = "¡Gracias! Tu solicitud fue registrada. Folio: " +
+        (appointment.folio || "pendiente") +
+        ". Estado: pendiente de confirmación.";
+      if (bookingContinueMessage) {
+        bookingContinueMessage.textContent = "Tu solicitud fue enviada correctamente.";
+      }
+      await loadAvailableSlots(supabaseClient);
+    });
+  }
+}
+
 function renderSelection() {
   if (!bookingSelection) return;
   bookingSelection.replaceChildren();
