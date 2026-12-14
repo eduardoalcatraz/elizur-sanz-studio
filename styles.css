@@ -1022,8 +1022,8 @@ header {
 }
 
 .logo img {
-  width: 108px;
-  height: 108px;
+  width: 120px;
+  height: 120px;
   transition: transform 220ms ease;
 }
 
@@ -1078,8 +1078,8 @@ nav a:focus-visible::after {
   }
 
   .logo img {
-    width: 82px;
-    height: 82px;
+    width: 90px;
+    height: 90px;
   }
 
   nav {
