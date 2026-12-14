@@ -187,7 +187,7 @@ async function loadAvailableSlots(supabaseClient) {
   availableSlots.replaceChildren();
   addTextElement(availableSlots, "p", "", "Consultando horarios disponibles...");
 
-  const { data, error } = await supabase.rpc(
+const { data, error } = await supabaseClient.rpc(
     "available_slots_by_duration",
     {
       p_duration_minutes: totalDuration,
