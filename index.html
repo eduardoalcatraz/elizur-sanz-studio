@@ -119,6 +119,24 @@
       <div id="booking-selection" class="booking-selection" aria-live="polite">
         <p class="booking-empty">Aún no has seleccionado servicios. Puedes agregarlos desde nuestro catálogo.</p>
       </div>
+      <div class="booking-date-time">
+  <div class="booking-field">
+    <label for="appointment-date">Fecha de tu cita</label>
+    <input
+      type="date"
+      id="appointment-date"
+      name="appointment-date"
+      disabled
+    >
+  </div>
+
+  <div class="booking-field">
+    <label>Horarios disponibles</label>
+    <div id="available-slots" class="available-slots" aria-live="polite">
+      <p>Primero selecciona tus servicios y una fecha.</p>
+    </div>
+  </div>
+</div>
       <p class="booking-note">Los precios marcados «Desde» son estimados y pueden variar según el trabajo requerido. Los complementos se agregan junto con su servicio principal.</p>
       <p id="connection-status" class="connection-status" role="status" aria-live="polite">Comprobando conexión con el sistema...</p>
     </section>
